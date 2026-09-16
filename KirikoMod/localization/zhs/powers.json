@@ -1,0 +1,17 @@
+{
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.title": "灵利卜师",
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.description": "每当敌人受到来自锥的伤害时，为生命最少的玩家回复生命。",
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.smartDescription": "每当敌人受到来自锥的伤害时，为生命最少的玩家回复[blue]{Amount}[/blue]点生命。",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.title": "救死急符",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.description": "符的治疗量增加20%。",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.smartDescription": "符的治疗量增加[blue]{Amount}[/blue]×20%。",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.title": "备战瞬步",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.description": "使用瞬后获得能量，并使下一张打出的牌重放1次。",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.smartDescription": "使用瞬后获得[blue]{Amount}[/blue]点能量，并使下一张打出的牌重放1次。",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.title": "狐步漫舞",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.description": "铃额外使所有玩家获得能量。",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.smartDescription": "铃额外使所有玩家获得[blue]{Amount}[/blue]点能量。",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.title": "莫测瞬步",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.description": "瞬可以从三个战斗牌堆中消耗牌。",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.smartDescription": "瞬可以从每个战斗牌堆中消耗至多[blue]{Amount}[/blue]张牌。"
+}

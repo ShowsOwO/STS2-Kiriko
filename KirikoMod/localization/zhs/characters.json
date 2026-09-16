@@ -1,0 +1,16 @@
+{
+  "KIRIKO_MOD_CHARACTER_KIRIKO.title": "雾子",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.titleObject": "雾子",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.description": "受灵狐守护的巫女。以愈符支援同伴，以铃铛净化危机，并以苦无精确制敌。",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounSubject": "她",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounObject": "她",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounPossessive": "她的",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.possessiveAdjective": "她的",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.cardsModifierTitle": "雾子牌",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.cardsModifierDescription": "雾子牌会出现在奖励与商店中。",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.goldMonologue": "这些钱能帮我守护花村……",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.eventDeathPrevention": "我的队友还需要我。",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.aromaPrinciple": "[sine][pink]让灵狐引领你。[/pink][/sine]",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.alive.endTurnPing": "我和你在一起。",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "……"
+}

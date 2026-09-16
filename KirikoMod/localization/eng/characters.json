@@ -1,0 +1,16 @@
+{
+  "KIRIKO_MOD_CHARACTER_KIRIKO.title": "Kiriko",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.titleObject": "Kiriko",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.description": "A shrine maiden protected by a kitsune spirit. Supports her allies with healing ofuda, cleansing suzu, and precise kunai.",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounSubject": "she",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounObject": "her",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.pronounPossessive": "hers",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.possessiveAdjective": "her",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.cardsModifierTitle": "Kiriko Cards",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.cardsModifierDescription": "Kiriko cards will now appear in rewards and shops.",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.goldMonologue": "These coins could help protect Kanezaka...",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.eventDeathPrevention": "My team still needs me.",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.aromaPrinciple": "[sine][pink]Let the kitsune guide you.[/pink][/sine]",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.alive.endTurnPing": "I'm with you.",
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "..."
+}

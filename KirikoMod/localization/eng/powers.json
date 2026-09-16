@@ -1,0 +1,17 @@
+{
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.title": "Fortune Teller",
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.description": "Whenever an enemy takes damage from Kunai, restore HP to the player with the lowest HP.",
+  "KIRIKO_MOD_POWER_FORTUNE_TELLER_POWER.smartDescription": "Whenever an enemy takes damage from Kunai, restore [blue]{Amount}[/blue] HP to the player with the lowest HP.",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.title": "Urgent Care",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.description": "Ofuda restores 20% more HP.",
+  "KIRIKO_MOD_POWER_URGENT_CARE_POWER.smartDescription": "Ofuda restores [blue]{Amount}[/blue] × 20% more HP.",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.title": "Ready Step",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.description": "After Swift Step, gain Energy and replay the next card you play once.",
+  "KIRIKO_MOD_POWER_READY_STEP_POWER.smartDescription": "After Swift Step, gain [blue]{Amount}[/blue] Energy and replay the next card you play once.",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.title": "Foxtort",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.description": "Suzu also grants Energy to ALL players.",
+  "KIRIKO_MOD_POWER_FOXTORT_POWER.smartDescription": "Suzu also grants ALL players [blue]{Amount}[/blue] Energy.",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.title": "Shuffling",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.description": "Swift Step may Exhaust cards from all three combat piles.",
+  "KIRIKO_MOD_POWER_SHUFFLING_POWER.smartDescription": "Swift Step may Exhaust up to [blue]{Amount}[/blue] cards from each combat pile."
+}

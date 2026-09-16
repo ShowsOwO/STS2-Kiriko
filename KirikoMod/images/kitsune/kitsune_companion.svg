@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="a" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#ecffff" stop-opacity=".98"/>
+      <stop offset=".48" stop-color="#75eaff" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#3d76dd" stop-opacity=".2"/>
+    </radialGradient>
+    <filter id="g" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <circle cx="128" cy="132" r="104" fill="#5ee7ff" opacity=".34" filter="url(#g)"/>
+  <path d="M49 95 65 25l58 45h10l58-45 16 70c21 30 16 80-12 109-20 21-44 31-67 31s-47-10-67-31C33 175 28 125 49 95Z" fill="url(#a)" stroke="#d8ffff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="m64 39 9 59 45-24Z" fill="#4b78dc" opacity=".68"/>
+  <path d="m192 39-9 59-45-24Z" fill="#4b78dc" opacity=".68"/>
+  <path d="M69 119c25-18 45-15 55 5-22 12-41 10-55-5Zm118 0c-25-18-45-15-55 5 22 12 41 10 55-5Z" fill="#183b75"/>
+  <path d="m128 139-15 14 15 8 15-8Z" fill="#31549c"/>
+  <path d="M87 173c25 24 57 24 82 0-7 34-25 49-41 49s-34-15-41-49Z" fill="#f4ffff" opacity=".92"/>
+  <path d="M39 183c-19 18-19 38-9 54 9-23 27-24 45-18-13-14-25-25-36-36Zm178 0c19 18 19 38 9 54-9-23-27-24-45-18 13-14 25-25 36-36Z" fill="#84efff" opacity=".8"/>
+</svg>
