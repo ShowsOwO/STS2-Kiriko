@@ -8,6 +8,6 @@ public abstract class KirikoModPotion : ModPotionTemplate
     public override PotionAssetProfile AssetProfile => new()
     {
         ImagePath = $"{GetType().ToAssetStem()}.png".PotionImagePath(),
-        OutlinePath = $"{GetType().ToAssetStem()}.png".PotionOutlineImagePath()
+        OutlinePath = $"{GetType().ToAssetStem()}.png".PotionImagePath()
     };
 }

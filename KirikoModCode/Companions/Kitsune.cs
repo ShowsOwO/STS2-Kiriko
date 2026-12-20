@@ -1,4 +1,4 @@
-using KirikoMod.KirikoModCode.Character;
+using KirikoMod.KirikoModCode.Visuals;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -19,18 +19,21 @@ public static class Kitsune
     public const string SpiritualPowerLocalId = "SPIRITUAL_POWER";
     public const int InitialSpiritualPower = 0;
     public const int MaxSpiritualPower = 30;
-    public const int UltimateThreshold = 15;
+    public const int OpeningPower = 3;
 
     public static string SpiritualPowerId =>
         ModSecondaryResourceRegistry.GetResourceId(MainFile.ModId, SpiritualPowerLocalId);
 
     public static SecondaryResourceDefinition SpiritualPower { get; private set; } = null!;
 
-    /// <summary>
-    /// Raised when the ultimate is successfully played. The combat display uses
-    /// this for feedback only; Spiritual Power is deliberately not consumed.
-    /// </summary>
-    public static event Action<Player>? UltimateActivated;
+    // Listen to committed changes, including costs paid by RitsuLib before OnPlay.
+    private sealed class Mirror : ISecondaryResourceHookListener
+    {
+        public Task AfterSecondaryResourceChanged(SecondaryResourceChangeContext context) =>
+            context.Definition.Id == SpiritualPowerId
+                ? EnsureCompanionAndSync(context.Player, context.NewAmount, context.Delta)
+                : Task.CompletedTask;
+    }
 
     public static void Register()
     {
@@ -53,30 +56,18 @@ public static class Kitsune
                 ClampToMaxAmount = true
             });
 
-        // Spiritual Power is rendered through the Kitsune pet's native health bar,
-        // so no secondary-resource counter is registered in the top combat UI.
+        SecondaryResourceHook.RegisterGlobalListener(new Mirror());
     }
 
     public static int GetSpiritualPower(Player player) =>
         SecondaryResourceCmd.Get(player, SpiritualPowerId);
 
-    public static bool HasSpiritualPower(Player player, int threshold) =>
-        GetSpiritualPower(player) >= threshold;
+    public static Task<int> GainSpiritualPower(Player player, int amount, AbstractModel source) =>
+        SecondaryResourceCmd.Gain(player, SpiritualPowerId, amount, source);
 
-    public static async Task<int> GainSpiritualPower(Player player, int amount, AbstractModel source)
-    {
-        int before = GetSpiritualPower(player);
-        int after = await SecondaryResourceCmd.Gain(player, SpiritualPowerId, amount, source);
-        await EnsureCompanionAndSync(player, after);
-        MainFile.Logger.Info($"[Kitsune] Spiritual Power {before} -> {after} (+{amount}) from {source.Id}.");
-        return after;
-    }
-
-    public static async Task EnsureCompanionAndSync(Player player, int? amount = null)
+    private static async Task EnsureCompanionAndSync(Player player, int spiritualPower, int delta)
     {
         Creature? companion = FindCompanion(player);
-        int spiritualPower = amount ?? GetSpiritualPower(player);
-
         if (companion is null && spiritualPower > 0)
         {
             companion = await PlayerCmd.AddPet<KitsuneCompanionModel>(player);
@@ -88,21 +79,21 @@ public static class Kitsune
             return;
         }
 
-        // The creature HP is a display mirror only. Set commands refresh the
-        // native NHealthBar without treating Spiritual Power as healing or damage.
+        // Zero real HP would trigger Kill and remove the pet from combat hooks.
+        // Keep it alive at 1 and show an empty native bar via the display patch.
         companion.HpDisplay = HpDisplay.Normal;
-        await CreatureCmd.SetMaxHp(companion, MaxSpiritualPower);
-        await CreatureCmd.SetCurrentHp(companion, Math.Clamp(spiritualPower, 0, MaxSpiritualPower));
-        SyncCompanionPresentation(companion, spiritualPower);
+        companion.SetMaxHpInternal(MaxSpiritualPower);
+        companion.SetCurrentHpInternal(Math.Clamp(spiritualPower, 1, MaxSpiritualPower));
+        SyncCompanionPresentation(companion, spiritualPower, delta);
     }
 
     /// <summary>
     /// Custom pets normally use the generic pet layout. That path both places a
     /// full-size monster at the player's feet and hides its entire state display
     /// when interaction is disabled. Kitsune deliberately uses Osty's visual
-    /// presentation while retaining its own model and gameplay rules.
+    /// positioning while retaining its own sprite and gameplay rules.
     /// </summary>
-    private static void SyncCompanionPresentation(Creature companion, int spiritualPower)
+    private static void SyncCompanionPresentation(Creature companion, int spiritualPower, int delta)
     {
         NCombatRoom? room = NCombatRoom.Instance;
         if (room is null)
@@ -116,18 +107,25 @@ public static class Kitsune
             return;
         }
 
+        if (delta != 0)
+        {
+            ShrineActors.Play(companionNode.Visuals, delta > 0 ? "gain" : "spend");
+        }
+
         // Reuse the native Osty scale and player-relative offset. A minimum of
         // one keeps the summoned visual non-zero while the mirrored bar is 0/30.
-        companionNode.OstyScaleToSize(Math.Max(spiritualPower, 1), 0d);
+        companionNode.ScaleAndPositionOsty(Math.Max(spiritualPower, 1), 0d);
 
         // Keep the creature out of mouse/controller target navigation, but show
         // its native health bar as the independent Spiritual Power meter.
-        companionNode.ToggleIsInteractable(false);
+        companionNode.SetIsInteractable(false, false);
         NCreatureStateDisplay? stateDisplay =
             companionNode.GetNodeOrNull<NCreatureStateDisplay>("%HealthBar");
         if (stateDisplay is not null)
         {
             stateDisplay.Visible = true;
+            // A change between 0 and 1 does not fire a creature HP event.
+            stateDisplay.GetNodeOrNull<NHealthBar>("%HealthBar")?.RefreshValues();
         }
 
         // Match native local-Osty draw order so the pet sits beside/behind the
@@ -142,10 +140,4 @@ public static class Kitsune
 
     public static Creature? FindCompanion(Player player) =>
         player.Creature.Pets.FirstOrDefault(creature => creature.Monster is KitsuneCompanionModel);
-
-    public static void ActivateUltimate(Player player)
-    {
-        MainFile.Logger.Info($"[Kitsune] Ultimate activated at {GetSpiritualPower(player)} Spiritual Power; resource not consumed.");
-        UltimateActivated?.Invoke(player);
-    }
 }

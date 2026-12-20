@@ -1,5 +1,6 @@
 using Godot;
-using KirikoMod.KirikoModCode.Extensions;
+using KirikoMod.KirikoModCode.Visuals;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using STS2RitsuLib.Scaffolding.Characters;
 
@@ -11,23 +12,28 @@ public sealed class Kiriko : ModCharacterTemplate<KirikoModCardPool, KirikoModRe
     public static readonly Color Color = new("F1D6F6");
 
     public override Color NameColor => Color;
+    public override Color EnergyLabelOutlineColor => Color;
+    public override Color MapDrawingColor => Color;
     public override CharacterGender Gender => CharacterGender.Feminine;
     public override int StartingHp => 77;
     public override int StartingGold => 99;
-    public override float AttackAnimDelay => 0f;
-    public override float CastAnimDelay => 0f;
+    public override float AttackAnimDelay => 0.12f;
+    public override float CastAnimDelay => 0.16f;
 
-    // The vertical slice intentionally skips vanilla story/epoch progression.
     public override bool RequiresEpochAndTimeline => false;
+
+    protected override NCreatureVisuals TryCreateCreatureVisuals() => ShrineActors.Create(fox: false);
 
     public override CharacterAssetProfile AssetProfile => new()
     {
+        Scenes = new() { VisualsPath = ShrineActors.Art + "courier_idle.tres" },
         Ui = new()
         {
-            IconTexturePath = "character_icon_char_name.png".CharacterUiPath(),
-            CharacterSelectIconPath = "char_select_char_name.png".CharacterUiPath(),
-            CharacterSelectLockedIconPath = "char_select_char_name_locked.png".CharacterUiPath(),
-            MapMarkerPath = "map_marker_char_name.png".CharacterUiPath()
+            CharacterSelectBgPath = ShrineActors.Art + "selection.tscn",
+            IconTexturePath = ShrineActors.Art + "medallion.png",
+            CharacterSelectIconPath = ShrineActors.Art + "portrait.tres",
+            CharacterSelectLockedIconPath = ShrineActors.Art + "portrait.tres",
+            MapMarkerPath = ShrineActors.Art + "medallion.png"
         }
     };
 

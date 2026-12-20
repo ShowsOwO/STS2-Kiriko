@@ -1,5 +1,14 @@
 {
   "KIRIKO_MOD_RELIC_KITSUNE_MASK.title": "Kitsune Mask",
-  "KIRIKO_MOD_RELIC_KITSUNE_MASK.description": "At the start of combat, gain 1 Spiritual Power and summon the Kitsune. Reset the count at the start of each turn. Whenever you play 2 consecutive cards of the same type, the next card of a different type is played twice, then reset the count. A third card of the same type restarts the count at 1.",
-  "KIRIKO_MOD_RELIC_KITSUNE_MASK.flavor": "A fox spirit watches from behind the lacquered smile."
+  "KIRIKO_MOD_RELIC_KITSUNE_MASK.description": "Start combat with 3 [gold]Spirit[/gold]. The pet bar holds up to 30 between turns. Within a turn, after two consecutive cards of one type, Replay the next card once if its type differs. Otherwise restart at 1.",
+  "KIRIKO_MOD_RELIC_KITSUNE_MASK.flavor": "A fox spirit watches from behind the lacquered smile.",
+  "KIRIKO_MOD_RELIC_EMBER.title": "Ember",
+  "KIRIKO_MOD_RELIC_EMBER.description": "At the start of your turn, if you have 1 or less Spirit, gain 2 Spirit.",
+  "KIRIKO_MOD_RELIC_EMBER.flavor": "At the end of the path, the bell still rings.",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.title": "Paper Crane",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.description": "Whenever you Exhaust a card, gain 2 Block.",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.flavor": "At the end of the path, the bell still rings.",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.title": "Echo Bell",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.description": "Gain 2 Spirit whenever one of your cards Replays.",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.flavor": "At the end of the path, the bell still rings."
 }

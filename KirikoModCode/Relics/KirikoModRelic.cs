@@ -8,7 +8,7 @@ public abstract class KirikoModRelic : ModRelicTemplate
     public override RelicAssetProfile AssetProfile => new()
     {
         IconPath = $"{GetType().ToAssetStem()}.png".RelicImagePath(),
-        IconOutlinePath = $"{GetType().ToAssetStem()}_outline.png".RelicImagePath(),
+        IconOutlinePath = $"{GetType().ToAssetStem()}.png".RelicImagePath(),
         BigIconPath = $"{GetType().ToAssetStem()}.png".BigRelicImagePath()
     };
 }

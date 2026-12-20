@@ -1,4 +1,4 @@
-﻿using Godot;
+using Godot;
 
 using System.Text.RegularExpressions;
 
@@ -10,85 +10,23 @@ public static class StringExtensions
     public static string ToAssetStem(this Type type) =>
         Regex.Replace(type.Name, "(?<!^)([A-Z])", "_$1").ToLowerInvariant();
 
-    public static string ImagePath(this string path)
-    {
-        return Path.Join(MainFile.ResPath, "images", path);
-    }
+    public static string ImagePath(this string path) => $"{MainFile.ResPath}/images/{path}";
 
-    public static string CardImagePath(this string path)
+    private static string ResolveIcon(string folder, string name)
     {
-        path = Path.Join(MainFile.ResPath, "images", "card_portraits", path);
+        string path = $"{folder}/{name}".ImagePath();
         if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find card image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "card_portraits", "card.png");
+        string vector = Path.ChangeExtension(path, ".svg");
+        return ResourceLoader.Exists(vector) ? vector : Path.ChangeExtension(path, ".webp");
     }
 
-    public static string BigCardImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "card_portraits", "big", path);
-        if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find big card image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "card_portraits", "big", "card.png");
-    }
-
-    public static string PowerImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "powers", path);
-        if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find power image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "powers", "power.png");
-    }
-
-    public static string BigPowerImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "powers", "big", path);
-        if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find big power image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "powers", "big", "power.png");
-    }
-
-    public static string RelicImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "relics", path);
-        if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find relic image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "relics", "relic.png");
-    }
-
-    public static string BigRelicImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "relics", "big", path);
-        if (ResourceLoader.Exists(path)) return path;
-        
-        MainFile.Logger.Info("Could not find big relic image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "relics", "big", "relic.png");
-    }
-
-    public static string PotionImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "potions", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find potion image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "potions", "potion.png");
-    }
-
-    public static string PotionOutlineImagePath(this string path)
-    {
-        path = Path.Join(MainFile.ResPath, "images", "potions", path);
-        if (ResourceLoader.Exists(path)) return path;
-
-        MainFile.Logger.Info("Could not find potion image path: " + path);
-        return Path.Join(MainFile.ResPath, "images", "potions", "outline", "potion.png");
-    }
-
-    public static string CharacterUiPath(this string path)
-    {
-        return Path.Join(MainFile.ResPath, "images", "charui", path);
-    }
+    public static string CardImagePath(this string path) => ResolveIcon("card_portraits", path);
+    public static string PowerImagePath(this string path) => ResolveIcon("powers", path);
+    public static string BigPowerImagePath(this string path) =>
+        ResourceLoader.Exists(ResolveIcon("powers/big", path)) ? ResolveIcon("powers/big", path) : path.PowerImagePath();
+    public static string RelicImagePath(this string path) => ResolveIcon("relics", path);
+    public static string BigRelicImagePath(this string path) =>
+        ResourceLoader.Exists($"relics/big/{path}".ImagePath()) ? $"relics/big/{path}".ImagePath() : path.RelicImagePath();
+    public static string PotionImagePath(this string path) => ResolveIcon("potions", path);
+    public static string CharacterUiPath(this string path) => $"charui/{path}".ImagePath();
 }

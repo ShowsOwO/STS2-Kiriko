@@ -1,10 +1,11 @@
+using KirikoMod.KirikoModCode.Visuals;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Rooms;
 using KirikoMod.KirikoModCode.Companions;
 
@@ -23,9 +24,9 @@ public sealed class KitsuneMask : KirikoModRelic
 
     public override async Task BeforeCombatStart()
     {
-        // Spiritual Power is a per-combat resource. This first point summons the
+        // Spiritual Power is a per-combat resource. This opening grant summons the
         // battlefield Kitsune display without making it a damageable creature.
-        await Kitsune.GainSpiritualPower(Owner, 1, this);
+        await Kitsune.GainSpiritualPower(Owner, Kitsune.OpeningPower, this);
     }
 
     public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
@@ -37,26 +38,15 @@ public sealed class KitsuneMask : KirikoModRelic
         return Task.CompletedTask;
     }
 
-    public override IEnumerable<CardModel> ModifyMerchantCardPool(Player player, IEnumerable<CardModel> options)
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        CardModel[] original = options.ToArray();
-        if (player != Owner || original.Any(card => card.Pool != player.Character.CardPool))
+        // Attacks and hits use the game's native creature triggers via RitsuLib.
+        if (cardPlay.Card.Owner == Owner && cardPlay.Card.Type is CardType.Skill or CardType.Power &&
+            NCombatRoom.Instance?.GetCreatureNode(Owner.Creature) is { } node)
         {
-            return original;
+            ShrineActors.Play(node.Visuals, cardPlay.Card.Type == CardType.Power ? "power" : "cast");
         }
-
-        // The smoke-test pool has no non-Basic Attack or Skill yet. Merchant generation
-        // requires both types, so provide neutral fallbacks until the full pool is implemented.
-        List<CardModel> result = original.ToList();
-        if (!original.Any(card => card.Type == CardType.Attack && card.Rarity != CardRarity.Basic))
-        {
-            result.Add(ModelDb.Card<FlashOfSteel>());
-        }
-        if (!original.Any(card => card.Type == CardType.Skill && card.Rarity != CardRarity.Basic))
-        {
-            result.Add(ModelDb.Card<Finesse>());
-        }
-        return result;
+        return Task.CompletedTask;
     }
 
     public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount)

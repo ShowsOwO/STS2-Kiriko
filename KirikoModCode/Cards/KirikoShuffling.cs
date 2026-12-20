@@ -8,7 +8,7 @@ namespace KirikoMod.KirikoModCode.Cards;
 
 public sealed class KirikoShuffling() : KirikoModCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShufflingPower>(2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShufflingPower>(1m)];
 
     protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
         PowerCmd.Apply<ShufflingPower>(choiceContext, Owner.Creature, DynamicVars["ShufflingPower"].BaseValue, Owner.Creature, this, false);

@@ -10,8 +10,11 @@ public sealed class KirikoFoxtort() : KirikoModCard(1, CardType.Power, CardRarit
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FoxtortPower>(1m)];
 
-    protected override Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay) =>
-        PowerCmd.Apply<FoxtortPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this, false);
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        await Companions.Kitsune.GainSpiritualPower(Owner, 3, this);
+        await PowerCmd.Apply<FoxtortPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this, false);
+    }
 
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

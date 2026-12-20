@@ -10,7 +10,7 @@ namespace KirikoMod.KirikoModCode.Powers;
 
 public sealed class ReadyStepPower : KirikoModPower
 {
-    private bool _ready;
+    private int _pendingReplays;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -24,21 +24,21 @@ public sealed class ReadyStepPower : KirikoModPower
 
         Flash();
         await PlayerCmd.GainEnergy(Amount, Owner.Player!);
-        _ready = true;
+        _pendingReplays++;
     }
 
     public override int ModifyCardPlayCount(CardModel card, Creature? target, int playCount)
     {
-        if (!_ready || card.Owner.Creature != Owner || card is KirikoSwiftStep)
+        if (_pendingReplays <= 0 || card.Owner.Creature != Owner || card is KirikoSwiftStep)
         {
             return playCount;
         }
-        return playCount + 1;
+        return playCount + _pendingReplays;
     }
 
     public override Task AfterModifyingCardPlayCount(CardModel card)
     {
-        _ready = false;
+        _pendingReplays = 0;
         Flash();
         return Task.CompletedTask;
     }

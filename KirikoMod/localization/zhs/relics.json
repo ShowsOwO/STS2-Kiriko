@@ -1,5 +1,14 @@
 {
   "KIRIKO_MOD_RELIC_KITSUNE_MASK.title": "狐狸面具",
-  "KIRIKO_MOD_RELIC_KITSUNE_MASK.description": "战斗开始时，获得1点灵力并召唤灵狐。每回合开始时重置计数。每当连续打出2张相同类别的牌时，下一张不同类别的牌打出两次，随后重置计数。若继续打出第三张相同类别的牌，则从1重新计数。",
-  "KIRIKO_MOD_RELIC_KITSUNE_MASK.flavor": "漆面的笑容之后，灵狐正在注视。"
+  "KIRIKO_MOD_RELIC_KITSUNE_MASK.description": "战斗开始时召唤灵狐并获得3点[gold]灵力[/gold]。血条显示余量，最多30点，跨回合保留。每回合内连续打出2张同类牌后，下一张若不同类则重放1次，同类则重新从1计数。",
+  "KIRIKO_MOD_RELIC_KITSUNE_MASK.flavor": "漆面的笑容之后，灵狐正在注视。",
+  "KIRIKO_MOD_RELIC_EMBER.title": "余烬",
+  "KIRIKO_MOD_RELIC_EMBER.description": "回合开始时，若灵力不超过1点，获得2点灵力。",
+  "KIRIKO_MOD_RELIC_EMBER.flavor": "参道尽头，铃音未歇。",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.title": "纸鹤",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.description": "每当你消耗一张牌，获得2点格挡。",
+  "KIRIKO_MOD_RELIC_PAPER_CRANE.flavor": "参道尽头，铃音未歇。",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.title": "回音铃",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.description": "每当你的牌重放，获得2点灵力。",
+  "KIRIKO_MOD_RELIC_ECHO_BELL.flavor": "参道尽头，铃音未歇。"
 }

@@ -1,4 +1,5 @@
 {
   "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.title": "灵力",
-  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.description": "灵狐的战斗资源。灵力不会因灵狐或玩家受到伤害而减少，并会跨回合保留。"
+  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.description": "灵狐的战斗资源。灵力不会因灵狐或玩家受到伤害而减少，并会跨回合保留。",
+  "KIRIKO_MOD_RESOURCE_S_P_I_R_I_T_U_A_L__P_O_W_E_R.description": "灵狐血条显示剩余灵力，上限30点。跨回合保留，战斗结束清空。受伤不会扣除灵力。支付灵力的牌重放时无需再次支付。"
 }

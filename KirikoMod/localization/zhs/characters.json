@@ -12,5 +12,6 @@
   "KIRIKO_MOD_CHARACTER_KIRIKO.eventDeathPrevention": "我的队友还需要我。",
   "KIRIKO_MOD_CHARACTER_KIRIKO.aromaPrinciple": "[sine][pink]让灵狐引领你。[/pink][/sine]",
   "KIRIKO_MOD_CHARACTER_KIRIKO.banter.alive.endTurnPing": "我和你在一起。",
-  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "……"
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "……",
+  "KIRIKO_MOD_CHARACTER_K_I_R_I_K_O.description": "灵狐的血条显示灵力。用锥与纸御积攒灵力，切换牌型，让狐狸面具重放你的强力招式。"
 }

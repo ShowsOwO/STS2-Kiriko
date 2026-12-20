@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://KirikoMod/images/actors/moonrise.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://KirikoMod/images/actors/duo.png" id="2_pair"]
+
+[node name="ShrineAtDusk" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Moonrise" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="KirikoAndFox" type="TextureRect" parent="."]
+layout_mode = 1
+anchor_left = 0.40
+anchor_right = 0.99
+anchor_top = 0.04
+anchor_bottom = 0.93
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_pair")
+expand_mode = 1
+stretch_mode = 5

@@ -13,6 +13,8 @@ public sealed class KirikoSwiftStep() : KirikoModCard(1, CardType.Skill, CardRar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await Companions.Kitsune.GainSpiritualPower(Owner, 2, this);
+        await CardPileCmd.Draw(choiceContext, 1, Owner);
         int extendedLimit = Owner.Creature.GetPowerAmount<ShufflingPower>();
         if (extendedLimit <= 0)
         {
@@ -51,7 +53,5 @@ public sealed class KirikoSwiftStep() : KirikoModCard(1, CardType.Skill, CardRar
         }
     }
 
-    protected override void OnUpgrade()
-    {
-    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }

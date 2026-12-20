@@ -1,6 +1,7 @@
+using KirikoMod.KirikoModCode.Visuals;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Monsters;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Scaffolding.Content;
@@ -8,16 +9,15 @@ using STS2RitsuLib.Scaffolding.Content;
 namespace KirikoMod.KirikoModCode.Companions;
 
 /// <summary>
-/// A distinct pet model that borrows Osty's current visuals without becoming
-/// Osty in gameplay. Its HP is only a native health-bar mirror of Spiritual Power.
+/// The fox has independent animation. Its health bar mirrors Spirit.
 /// </summary>
 public sealed class KitsuneCompanionModel : ModMonsterTemplate
 {
     public override int MinInitialHp => 1;
     public override int MaxInitialHp => 1;
-    public override bool IsHealthBarVisible => true;
     public override bool ShouldShowInCompendium => false;
-    public override string CustomVisualsPath => "res://scenes/creature_visuals/osty.tscn";
+    public override string CustomVisualsPath => ShrineActors.Art + "fox_idle.tres";
+    protected override NCreatureVisuals TryCreateCreatureVisuals() => ShrineActors.Create(fox: true);
 
     // Pets do not take autonomous monster turns; this inert state only satisfies
     // MonsterModel's state-machine initialization contract.
@@ -44,7 +44,11 @@ public sealed class KitsuneCompanionModel : ModMonsterTemplate
         decimal hpLoss,
         ValueProp props,
         Creature? dealer,
-        CardModel? card) =>
+        CardModel? card
+#if !STS_114
+        , DamagePreviewTiming timing
+#endif
+        ) =>
         target.Monster is KitsuneCompanionModel ? 0m : hpLoss;
 
     public override bool TryModifyPowerAmountReceived(

@@ -12,5 +12,6 @@
   "KIRIKO_MOD_CHARACTER_KIRIKO.eventDeathPrevention": "My team still needs me.",
   "KIRIKO_MOD_CHARACTER_KIRIKO.aromaPrinciple": "[sine][pink]Let the kitsune guide you.[/pink][/sine]",
   "KIRIKO_MOD_CHARACTER_KIRIKO.banter.alive.endTurnPing": "I'm with you.",
-  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "..."
+  "KIRIKO_MOD_CHARACTER_KIRIKO.banter.dead.endTurnPing": "...",
+  "KIRIKO_MOD_CHARACTER_K_I_R_I_K_O.description": "The pet bar shows Spirit. Build it with Kunai and Paper Guard, then switch card types to Replay a finisher."
 }

@@ -1,4 +1,5 @@
 {
-  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.title": "Spiritual Power",
-  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.description": "The Kitsune's combat resource. Spiritual Power is not reduced when the Kitsune or its player takes damage, and it persists between turns."
+  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.title": "Spirit",
+  "KIRIKO_MOD_RESOURCE_SPIRITUAL_POWER.description": "The Kitsune's combat resource. Spiritual Power is not reduced when the Kitsune or its player takes damage, and it persists between turns.",
+  "KIRIKO_MOD_RESOURCE_S_P_I_R_I_T_U_A_L__P_O_W_E_R.description": "The pet bar holds up to 30 Spirit until combat ends. Damage does not drain it. Replays do not charge again."
 }
